@@ -17,17 +17,17 @@ export function createPedestal(scene: THREE.Scene): PedestalResult {
   const woodMat = new THREE.MeshStandardMaterial({
     map: walnutTex.map,
     bumpMap: walnutTex.bumpMap,
-    bumpScale: 0.018,
-    roughness: 0.28,
-    metalness: 0.06,
-    envMapIntensity: 1.15,
+    bumpScale: 0.02,
+    roughness: 0.36,
+    metalness: 0.05,
+    envMapIntensity: 0.9,
   });
 
   const goldMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#ebb854'),
-    roughness: 0.22,
-    metalness: 0.92,
-    envMapIntensity: 1.6,
+    color: new THREE.Color('#dfa843'),
+    roughness: 0.3,
+    metalness: 0.86,
+    envMapIntensity: 1.15,
   });
 
   const darkBrassMat = new THREE.MeshStandardMaterial({
@@ -37,22 +37,22 @@ export function createPedestal(scene: THREE.Scene): PedestalResult {
     envMapIntensity: 1.3,
   });
 
-  // 1. Turned Wooden Base Profile (from y = -2.26 down to y = -3.65)
+  // 1. Turned Wooden Base Profile (ordered bottom-to-top so LatheGeometry normals face outward)
   const woodProfile: THREE.Vector2[] = [
-    new THREE.Vector2(0.0, -2.26),
-    new THREE.Vector2(1.78, -2.26),
-    new THREE.Vector2(1.88, -2.31),
-    new THREE.Vector2(1.94, -2.42),
-    new THREE.Vector2(1.87, -2.51),
-    new THREE.Vector2(2.04, -2.62),
-    new THREE.Vector2(2.14, -2.72), // upper plaque ledge
-    new THREE.Vector2(2.20, -2.98), // plaque waist center
-    new THREE.Vector2(2.26, -3.26), // lower plaque ledge
-    new THREE.Vector2(2.40, -3.38),
-    new THREE.Vector2(2.48, -3.49),
-    new THREE.Vector2(2.56, -3.57),
-    new THREE.Vector2(2.56, -3.65),
     new THREE.Vector2(0.0, -3.65),
+    new THREE.Vector2(2.56, -3.65),
+    new THREE.Vector2(2.56, -3.57),
+    new THREE.Vector2(2.48, -3.49),
+    new THREE.Vector2(2.40, -3.38),
+    new THREE.Vector2(2.26, -3.26), // lower plaque ledge
+    new THREE.Vector2(2.20, -2.98), // plaque waist center
+    new THREE.Vector2(2.14, -2.72), // upper plaque ledge
+    new THREE.Vector2(2.04, -2.62),
+    new THREE.Vector2(1.87, -2.51),
+    new THREE.Vector2(1.94, -2.42),
+    new THREE.Vector2(1.88, -2.31),
+    new THREE.Vector2(1.78, -2.26),
+    new THREE.Vector2(0.0, -2.26),
   ];
 
   const woodGeo = new THREE.LatheGeometry(woodProfile, 96);
@@ -62,16 +62,16 @@ export function createPedestal(scene: THREE.Scene): PedestalResult {
   woodMesh.receiveShadow = true;
   group.add(woodMesh);
 
-  // 2. Ornate Brass Neck Collar where the Glass Globe seats (y = -2.02 to -2.28)
+  // 2. Ornate Brass Neck Collar where the Glass Globe seats (ordered bottom-to-top for outward normals)
   const collarProfile: THREE.Vector2[] = [
-    new THREE.Vector2(1.56, -2.01),
-    new THREE.Vector2(1.73, -2.01),
-    new THREE.Vector2(1.80, -2.06),
-    new THREE.Vector2(1.75, -2.12),
-    new THREE.Vector2(1.85, -2.18),
-    new THREE.Vector2(1.87, -2.24),
-    new THREE.Vector2(1.80, -2.28),
     new THREE.Vector2(1.58, -2.28),
+    new THREE.Vector2(1.80, -2.28),
+    new THREE.Vector2(1.87, -2.24),
+    new THREE.Vector2(1.85, -2.18),
+    new THREE.Vector2(1.75, -2.12),
+    new THREE.Vector2(1.80, -2.06),
+    new THREE.Vector2(1.73, -2.01),
+    new THREE.Vector2(1.56, -2.01),
   ];
   const collarGeo = new THREE.LatheGeometry(collarProfile, 96);
   const collarMesh = new THREE.Mesh(collarGeo, goldMat);
@@ -177,10 +177,10 @@ export function createPedestal(scene: THREE.Scene): PedestalResult {
   const tableGeo = new THREE.CircleGeometry(18, 64);
   tableGeo.rotateX(-Math.PI / 2);
   const tableMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#091326'),
-    roughness: 0.24,
-    metalness: 0.18,
-    envMapIntensity: 0.75,
+    color: new THREE.Color('#050b18'),
+    roughness: 0.64,
+    metalness: 0.08,
+    envMapIntensity: 0.35,
     transparent: true,
   });
   tableMat.onBeforeCompile = (shader) => {

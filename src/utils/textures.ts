@@ -33,23 +33,23 @@ export function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture
       g += 0.09 * horizon;
       b += 0.08 * horizon;
 
-      // Key cool moonlight softbox (upper front-left)
-      const keyDot = Math.max(0, dx * -0.55 + dy * 0.68 + dz * 0.48);
-      const keyBox = Math.pow(keyDot, 16) * 5.2 + Math.pow(keyDot, 64) * 8.5;
-      r += keyBox * 0.88;
+      // Key cool moonlight softbox (upper front-left) - smooth wide studio arc
+      const keyDot = Math.max(0, dx * -0.58 + dy * 0.64 + dz * 0.50);
+      const keyBox = Math.pow(keyDot, 12) * 2.1 + Math.pow(keyDot, 48) * 3.8;
+      r += keyBox * 0.85;
       g += keyBox * 0.94;
-      b += keyBox * 1.15;
+      b += keyBox * 1.18;
 
-      // Warm golden studio softbox (upper front-right) — gives gorgeous gold glint on glass
-      const warmDot = Math.max(0, dx * 0.65 + dy * 0.52 + dz * 0.55);
-      const warmBox = Math.pow(warmDot, 14) * 4.6 + Math.pow(warmDot, 55) * 9.0;
-      r += warmBox * 1.35;
-      g += warmBox * 0.95;
-      b += warmBox * 0.45;
+      // Warm golden studio accent (upper front-right)
+      const warmDot = Math.max(0, dx * 0.66 + dy * 0.48 + dz * 0.58);
+      const warmBox = Math.pow(warmDot, 14) * 1.9 + Math.pow(warmDot, 52) * 3.4;
+      r += warmBox * 1.3;
+      g += warmBox * 0.92;
+      b += warmBox * 0.44;
 
       // Crisp curved studio strip light (back-top rim)
-      const rimDot = Math.max(0, dx * 0.05 + dy * 0.72 + dz * -0.69);
-      const rimStrip = Math.pow(rimDot, 28) * 6.5;
+      const rimDot = Math.max(0, dx * 0.04 + dy * 0.74 + dz * -0.67);
+      const rimStrip = Math.pow(rimDot, 24) * 3.2;
       r += rimStrip * 0.75;
       g += rimStrip * 0.9;
       b += rimStrip * 1.3;
@@ -136,7 +136,7 @@ export function createGoldPlaqueTextures(): PlaqueTextures {
   // Dark recessed inner panel for high-contrast engraving
   const pad = 34;
   ctx.save();
-  ctx.fillStyle = 'rgba(42, 22, 7, 0.24)';
+  ctx.fillStyle = 'rgba(32, 16, 4, 0.52)';
   roundRect(ctx, pad, pad, width - pad * 2, height - pad * 2, 28);
   ctx.fill();
   ctx.restore();
@@ -171,18 +171,21 @@ export function createGoldPlaqueTextures(): PlaqueTextures {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const text = 'С Новым 2027 годом!';
-  ctx.font = '700 124px "Cormorant Garamond", Georgia, "Times New Roman", serif';
+  ctx.font = '700 132px "Cormorant Garamond", Georgia, "Times New Roman", serif';
 
-  // Engraved shadow
-  ctx.fillStyle = 'rgba(48, 25, 4, 0.78)';
+  // Deep engraved outline & shadow for crisp legibility at overview distance
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = 'rgba(36, 16, 2, 0.85)';
+  ctx.strokeText(text, width / 2, height / 2 + 2);
+  ctx.fillStyle = 'rgba(28, 12, 2, 0.88)';
   ctx.fillText(text, width / 2 + 3, height / 2 + 6);
 
   // Bright gold highlight face
   const textGrad = ctx.createLinearGradient(0, height / 2 - 70, 0, height / 2 + 70);
-  textGrad.addColorStop(0, '#fff9dc');
-  textGrad.addColorStop(0.45, '#f6d170');
-  textGrad.addColorStop(0.85, '#c78c28');
-  textGrad.addColorStop(1, '#ffebaa');
+  textGrad.addColorStop(0, '#fffce6');
+  textGrad.addColorStop(0.45, '#fce08b');
+  textGrad.addColorStop(0.85, '#dfab42');
+  textGrad.addColorStop(1, '#fff2bc');
   ctx.fillStyle = textGrad;
   ctx.fillText(text, width / 2, height / 2 + 2);
 
@@ -316,8 +319,8 @@ export function createWalnutTextures(): {
   bumpCanvas.height = size;
   const bctx = bumpCanvas.getContext('2d')!;
 
-  // Base deep warm walnut
-  ctx.fillStyle = '#33180c';
+  // Base deep warm mahogany walnut
+  ctx.fillStyle = '#4e2412';
   ctx.fillRect(0, 0, size, size);
   bctx.fillStyle = '#808080';
   bctx.fillRect(0, 0, size, size);
@@ -329,9 +332,9 @@ export function createWalnutTextures(): {
         Math.sin(y * 0.24 + x * 0.01) * 0.3 +
         Math.sin(y * 0.55) * 0.2;
       const t = (wave + 1) * 0.5;
-      const r = Math.round(34 + t * 52);
-      const g = Math.round(14 + t * 24);
-      const b = Math.round(7 + t * 12);
+      const r = Math.round(58 + t * 72);
+      const g = Math.round(24 + t * 34);
+      const b = Math.round(12 + t * 18);
       ctx.fillStyle = `rgb(${r},${g},${b})`;
       ctx.fillRect(x, y, 2, 1);
 

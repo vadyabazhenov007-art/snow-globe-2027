@@ -24,11 +24,11 @@ export function setupEnvironment(
   scene.environment = envMap;
 
   // Ambient sky/ground hemisphere fill
-  const hemiLight = new THREE.HemisphereLight('#7ba6ff', '#2b1b12', 0.72);
+  const hemiLight = new THREE.HemisphereLight('#78a4ff', '#2b1b12', 0.52);
   scene.add(hemiLight);
 
   // Moonlight key light (upper front-left) casting soft shadows inside & onto base
-  const keyLight = new THREE.DirectionalLight('#dbe9ff', 2.25);
+  const keyLight = new THREE.DirectionalLight('#d8e8ff', 1.45);
   keyLight.position.set(-4.5, 6.8, 5.2);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(2048, 2048);
@@ -43,19 +43,19 @@ export function setupEnvironment(
   scene.add(keyLight);
 
   // Cool silver-blue back rim light to sculpt glass silhouette & snow edges
-  const rimLight = new THREE.DirectionalLight('#8abfff', 1.55);
+  const rimLight = new THREE.DirectionalLight('#8abfff', 1.2);
   rimLight.position.set(3.2, 4.4, -5.8);
   scene.add(rimLight);
 
   // Warm golden front-right fill so brass plaque and Santa's crimson coat glow warmly
-  const warmFillLight = new THREE.PointLight('#ffbf69', 18, 16, 1.45);
-  warmFillLight.position.set(3.8, 0.8, 4.5);
+  const warmFillLight = new THREE.PointLight('#ffbf69', 5.2, 16, 1.45);
+  warmFillLight.position.set(3.8, 0.6, 4.8);
   scene.add(warmFillLight);
 
-  // Subtle low golden up-light illuminating the brass plaque & wood moldings
-  const plaqueLight = new THREE.SpotLight('#ffd68a', 14, 10, Math.PI / 4, 0.65, 1.3);
-  plaqueLight.position.set(0, -1.6, 5.4);
-  plaqueLight.target.position.set(0, -2.9, 1.8);
+  // Subtle low golden spotlight illuminating the brass plaque & wood moldings
+  const plaqueLight = new THREE.SpotLight('#ffd68a', 9.5, 11, Math.PI / 4, 0.72, 1.3);
+  plaqueLight.position.set(0, -1.6, 5.8);
+  plaqueLight.target.position.set(0, -2.95, 1.8);
   scene.add(plaqueLight);
   scene.add(plaqueLight.target);
 

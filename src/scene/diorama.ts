@@ -44,13 +44,13 @@ export function createDiorama(parent: THREE.Group): DioramaResult {
 
   const snowTex = createSnowTextures();
   const snowMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#eef4ff'),
+    color: new THREE.Color('#dbe7fb'),
     normalMap: snowTex.normalMap,
-    normalScale: new THREE.Vector2(0.42, 0.42),
+    normalScale: new THREE.Vector2(0.55, 0.55),
     roughnessMap: snowTex.roughnessMap,
-    roughness: 0.78,
-    metalness: 0.04,
-    envMapIntensity: 0.9,
+    roughness: 0.82,
+    metalness: 0.03,
+    envMapIntensity: 0.65,
   });
 
   const goldMat = new THREE.MeshStandardMaterial({
@@ -173,18 +173,19 @@ function buildSnowTerrain(group: THREE.Group, snowMat: THREE.MeshStandardMateria
   group.add(floorMesh);
 
   // Curved snowy underside bowl hugging the inner glass down into the brass collar
+  // Ordered bottom-to-top so LatheGeometry normals face outward
   const bowlPoints: THREE.Vector2[] = [];
   const R_INNER = 2.51;
   const steps = 16;
   const yTop = GLOBE_FLOOR_Y - 0.08;
   const yBot = -2.04;
+  bowlPoints.push(new THREE.Vector2(0, yBot));
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
-    const y = THREE.MathUtils.lerp(yTop, yBot, t);
+    const y = THREE.MathUtils.lerp(yBot, yTop, t);
     const r = Math.sqrt(Math.max(0.1, R_INNER * R_INNER - y * y));
     bowlPoints.push(new THREE.Vector2(r, y));
   }
-  bowlPoints.push(new THREE.Vector2(0, yBot));
 
   const bowlGeo = new THREE.LatheGeometry(bowlPoints, 64);
   bowlGeo.computeVertexNormals();
@@ -893,22 +894,29 @@ function buildDedMoroz(
     headGroup.add(stache);
   }
 
-  // Layered Flowing 3D White Beard (5 sculpted tapering curved locks fanning over chest)
-  const beardLocks = [
-    { x: 0, z: 0.105, len: 0.34, r: 0.058, sway: 0 },
-    { x: -0.052, z: 0.09, len: 0.28, r: 0.044, sway: -0.03 },
-    { x: 0.052, z: 0.09, len: 0.28, r: 0.044, sway: 0.03 },
-    { x: -0.085, z: 0.06, len: 0.21, r: 0.034, sway: -0.04 },
-    { x: 0.085, z: 0.06, len: 0.21, r: 0.034, sway: 0.04 },
+  // Layered Flowing 3D White Beard (sculpted fluffy rounded curls fanning softly over chest)
+  const beardCore = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 14), beardMat);
+  beardCore.scale.set(1.05, 1.45, 0.72);
+  beardCore.position.set(0, -0.11, 0.092);
+  beardCore.rotation.x = -0.16;
+  beardCore.castShadow = true;
+  headGroup.add(beardCore);
+
+  const beardPuffs = [
+    { x: 0, y: -0.22, z: 0.115, r: 0.068, sy: 1.55 },
+    { x: -0.055, y: -0.16, z: 0.098, r: 0.052, sy: 1.35 },
+    { x: 0.055, y: -0.16, z: 0.098, r: 0.052, sy: 1.35 },
+    { x: -0.085, y: -0.11, z: 0.072, r: 0.042, sy: 1.15 },
+    { x: 0.085, y: -0.11, z: 0.072, r: 0.042, sy: 1.15 },
+    { x: 0, y: -0.31, z: 0.125, r: 0.044, sy: 1.4 },
   ];
-  for (const bl of beardLocks) {
-    const lockGeo = new THREE.ConeGeometry(bl.r, bl.len, 12);
-    lockGeo.rotateX(Math.PI);
-    const lock = new THREE.Mesh(lockGeo, beardMat);
-    lock.position.set(bl.x + bl.sway, -0.05 - bl.len * 0.42, bl.z + 0.02);
-    lock.rotation.x = -0.18;
-    lock.castShadow = true;
-    headGroup.add(lock);
+  for (const bp of beardPuffs) {
+    const puff = new THREE.Mesh(new THREE.SphereGeometry(bp.r, 14, 12), beardMat);
+    puff.scale.set(1.0, bp.sy, 0.78);
+    puff.position.set(bp.x, bp.y, bp.z);
+    puff.rotation.x = -0.18;
+    puff.castShadow = true;
+    headGroup.add(puff);
   }
 
   // Boyar Crimson Velvet Hat with Thick Fur Brim & Gold Crest

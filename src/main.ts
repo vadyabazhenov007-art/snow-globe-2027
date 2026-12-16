@@ -22,8 +22,8 @@ interface CameraPreset {
 
 const CAMERA_PRESETS_DESKTOP: Record<CameraPresetKey, CameraPreset> = {
   overview: {
-    position: new THREE.Vector3(0.0, 0.35, 7.6),
-    target: new THREE.Vector3(0.0, -0.75, 0.0),
+    position: new THREE.Vector3(0.0, 0.25, 11.4),
+    target: new THREE.Vector3(0.0, -1.08, 0.0),
   },
   santa: {
     position: new THREE.Vector3(0.18, -0.22, 3.85),
@@ -41,19 +41,19 @@ const CAMERA_PRESETS_DESKTOP: Record<CameraPresetKey, CameraPreset> = {
 
 const CAMERA_PRESETS_MOBILE: Record<CameraPresetKey, CameraPreset> = {
   overview: {
-    position: new THREE.Vector3(0.0, 0.55, 9.6),
-    target: new THREE.Vector3(0.0, -0.82, 0.0),
+    position: new THREE.Vector3(0.0, 0.45, 15.6),
+    target: new THREE.Vector3(0.0, -1.25, 0.0),
   },
   santa: {
-    position: new THREE.Vector3(0.18, -0.18, 4.45),
+    position: new THREE.Vector3(0.18, -0.18, 4.65),
     target: new THREE.Vector3(-0.12, -0.58, 0.62),
   },
   cabin: {
-    position: new THREE.Vector3(-1.65, 0.2, 4.55),
+    position: new THREE.Vector3(-1.65, 0.2, 4.75),
     target: new THREE.Vector3(-0.78, -0.52, -0.35),
   },
   tree: {
-    position: new THREE.Vector3(2.5, 0.4, 4.45),
+    position: new THREE.Vector3(2.5, 0.4, 4.65),
     target: new THREE.Vector3(0.85, -0.15, -0.4),
   },
 };
@@ -97,7 +97,7 @@ function bootstrap(): void {
   controls.rotateSpeed = 0.72;
   controls.zoomSpeed = 0.85;
   controls.minDistance = 3.2;
-  controls.maxDistance = 13.5;
+  controls.maxDistance = 18.0;
   controls.minPolarAngle = 0.28;
   controls.maxPolarAngle = Math.PI * 0.56;
   controls.target.copy(presets.overview.target);
@@ -136,9 +136,9 @@ function bootstrap(): void {
 
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    0.36, // gentle fairytale glow strength
-    0.58, // soft radius
-    0.94  // threshold so only bright lights/windows/snow sparkles bloom
+    0.26, // crisp fairytale glow only on true emissives
+    0.45, // tight halo radius
+    1.18  // high threshold so snow stays crisp and never milky
   );
   composer.addPass(bloomPass);
 

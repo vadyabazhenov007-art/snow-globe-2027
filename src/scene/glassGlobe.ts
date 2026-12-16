@@ -28,23 +28,23 @@ export function createGlassGlobe(parent: THREE.Group): GlassGlobeResult {
     phiLength
   );
 
-  // Physical glass shell for genuine IOR refraction of the diorama & collar
+  // Physical glass shell for crystal-clear refraction of the diorama & collar
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#f4f9ff'),
-    transmission: 0.96,
+    color: new THREE.Color('#ffffff'),
+    transmission: 0.98,
     opacity: 1,
     transparent: false,
-    roughness: 0.035,
+    roughness: 0.015,
     metalness: 0.0,
-    ior: 1.5,
-    thickness: 0.48,
-    attenuationColor: new THREE.Color('#dcecff'),
-    attenuationDistance: 12,
+    ior: 1.16,
+    thickness: 0.16,
+    attenuationColor: new THREE.Color('#e8f2ff'),
+    attenuationDistance: 20,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.03,
-    specularIntensity: 1.0,
+    clearcoatRoughness: 0.02,
+    specularIntensity: 0.95,
     specularColor: new THREE.Color('#ffffff'),
-    envMapIntensity: 1.85,
+    envMapIntensity: 1.15,
     depthWrite: false, // Allows internal transparent snowflakes to depth-test against diorama, not glass shell
   });
 
@@ -99,30 +99,30 @@ export function createGlassGlobe(parent: THREE.Group): GlassGlobeResult {
         float ndotv = clamp(dot(N, V), 0.0, 1.0);
 
         // Crisp double-edge glass rim fresnel
-        float fresnel = pow(1.0 - ndotv, 3.8);
-        float sharpRim = pow(1.0 - ndotv, 7.5);
+        float fresnel = pow(1.0 - ndotv, 4.2);
+        float sharpRim = pow(1.0 - ndotv, 8.5);
 
         // Warm-to-cool dual studio tint along rim
         float warmSide = smoothstep(-0.6, 0.8, vWorldPos.x * 0.45 - vWorldPos.y * 0.35);
-        vec3 rimColor = mix(uRimCool, uRimWarm, warmSide * 0.65);
+        vec3 rimColor = mix(uRimCool, uRimWarm, warmSide * 0.55);
 
         // Sweeping curved studio softbox highlight (upper left & upper right)
         vec3 R = reflect(-V, N);
-        vec3 light1 = normalize(vec3(-0.48, 0.65, 0.58));
-        vec3 light2 = normalize(vec3(0.62, 0.48, 0.62));
-        float spec1 = pow(max(dot(R, light1), 0.0), 48.0) * 0.55;
-        float spec2 = pow(max(dot(R, light2), 0.0), 36.0) * 0.35;
+        vec3 light1 = normalize(vec3(-0.52, 0.68, 0.52));
+        vec3 light2 = normalize(vec3(0.65, 0.48, 0.58));
+        float spec1 = pow(max(dot(R, light1), 0.0), 64.0) * 0.42;
+        float spec2 = pow(max(dot(R, light2), 0.0), 48.0) * 0.25;
 
         // Subtle curved arc reflection near top-left glass dome
-        float arcMask = smoothstep(0.45, 0.92, dot(N, normalize(vec3(-0.42, 0.72, 0.55))));
-        float arcHighlight = pow(arcMask, 6.0) * 0.12;
+        float arcMask = smoothstep(0.55, 0.94, dot(N, normalize(vec3(-0.45, 0.72, 0.52))));
+        float arcHighlight = pow(arcMask, 7.0) * 0.08;
 
-        vec3 col = rimColor * (fresnel * 0.28 + sharpRim * 0.48)
+        vec3 col = rimColor * (fresnel * 0.22 + sharpRim * 0.42)
                  + vec3(0.92, 0.96, 1.0) * spec1
                  + vec3(1.0, 0.86, 0.62) * spec2
                  + vec3(0.95, 0.98, 1.0) * arcHighlight;
 
-        float alpha = clamp(fresnel * 0.45 + spec1 + spec2 + arcHighlight, 0.0, 0.85);
+        float alpha = clamp(fresnel * 0.36 + spec1 + spec2 + arcHighlight, 0.0, 0.72);
         gl_FragColor = vec4(col, alpha);
       }
     `,
